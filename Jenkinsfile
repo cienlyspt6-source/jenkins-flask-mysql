@@ -7,8 +7,8 @@ pipeline {
     }
 
     environment {
-        IMAGE_NAME           = 'cienly/jenkins-flask-mysql'
-        IMAGE_TAG            = "${BUILD_NUMBER}"
+        IMAGE_NAME = 'cienly/jenkins-flask-mysql'
+        IMAGE_TAG = "${BUILD_NUMBER}"
         REGISTRY_CREDENTIALS = 'dockerhub-credentials'
         COMPOSE_PROJECT_NAME = 'flaskdb'
     }
@@ -48,9 +48,11 @@ pipeline {
                     bat 'echo %PASS%| docker login -u %USER% --password-stdin'
 
                     bat 'docker push %IMAGE_NAME%:%IMAGE_TAG%'
+                    bat 'docker tag %IMAGE_NAME%:%IMAGE_TAG% %IMAGE_NAME%:latest'
                     bat 'docker push %IMAGE_NAME%:latest'
 
                     bat 'docker push %IMAGE_NAME%-db:%IMAGE_TAG%'
+                    bat 'docker tag %IMAGE_NAME%-db:%IMAGE_TAG% %IMAGE_NAME%-db:latest'
                     bat 'docker push %IMAGE_NAME%-db:latest'
                 }
             }
