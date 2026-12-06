@@ -40,7 +40,7 @@ pipeline {
             steps {
                 withCredentials([
                     usernamePassword(
-                        credentialsId: REGISTRY_CREDENTIALS,
+                        credentialsId: 'dockerhub-cienly',
                         usernameVariable: 'USER',
                         passwordVariable: 'PASS'
                     )
