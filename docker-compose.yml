@@ -4,7 +4,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: ${IMAGE_NAME:-simple-app}-db:${IMAGE_TAG:-latest}
+    image: ${IMAGE_NAME:-cienly/jenkins-flask-mysql}-db:${IMAGE_TAG:-latest}
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpass123}
       MYSQL_DATABASE: praktikum
@@ -23,7 +23,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.app
-    image: ${IMAGE_NAME:-simple-app}:${IMAGE_TAG:-latest}
+    image: ${IMAGE_NAME:-cienly/jenkins-flask-mysql}:${IMAGE_TAG:-latest}
     ports:
       - "5000:5000"
     environment:
