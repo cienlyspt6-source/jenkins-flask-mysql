@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -9,7 +8,7 @@ pipeline {
     environment {
         IMAGE_NAME = 'cienly/jenkins-flask-mysql'
         IMAGE_TAG = "${BUILD_NUMBER}"
-        REGISTRY_CREDENTIALS = 'dockerhub-credentials'
+        REGISTRY_CREDENTIALS = 'dockerhub-cienly'
         COMPOSE_PROJECT_NAME = 'flaskdb'
     }
 
@@ -31,7 +30,6 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 bat 'docker build -t %IMAGE_NAME%:%IMAGE_TAG% -t %IMAGE_NAME%:latest -f Dockerfile.app .'
-
                 bat 'docker build -t %IMAGE_NAME%-db:%IMAGE_TAG% -t %IMAGE_NAME%-db:latest -f Dockerfile .'
             }
         }
@@ -40,7 +38,7 @@ pipeline {
             steps {
                 withCredentials([
                     usernamePassword(
-                        credentialsId: 'dockerhub-cienly',
+                        credentialsId: env.REGISTRY_CREDENTIALS,
                         usernameVariable: 'USER',
                         passwordVariable: 'PASS'
                     )
@@ -48,11 +46,9 @@ pipeline {
                     bat 'echo %PASS%| docker login -u %USER% --password-stdin'
 
                     bat 'docker push %IMAGE_NAME%:%IMAGE_TAG%'
-                    bat 'docker tag %IMAGE_NAME%:%IMAGE_TAG% %IMAGE_NAME%:latest'
                     bat 'docker push %IMAGE_NAME%:latest'
 
                     bat 'docker push %IMAGE_NAME%-db:%IMAGE_TAG%'
-                    bat 'docker tag %IMAGE_NAME%-db:%IMAGE_TAG% %IMAGE_NAME%-db:latest'
                     bat 'docker push %IMAGE_NAME%-db:latest'
                 }
             }
